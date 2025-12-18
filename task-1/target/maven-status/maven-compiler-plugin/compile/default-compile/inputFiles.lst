@@ -1,0 +1,16 @@
+C:\Users\sakth\OneDrive\Desktop\projects\aglonive\task-1\src\main\java\com\example\shiftmanager\config\SecurityConfig.java
+C:\Users\sakth\OneDrive\Desktop\projects\aglonive\task-1\src\main\java\com\example\shiftmanager\controller\AdminController.java
+C:\Users\sakth\OneDrive\Desktop\projects\aglonive\task-1\src\main\java\com\example\shiftmanager\controller\AuthController.java
+C:\Users\sakth\OneDrive\Desktop\projects\aglonive\task-1\src\main\java\com\example\shiftmanager\controller\EmployeeController.java
+C:\Users\sakth\OneDrive\Desktop\projects\aglonive\task-1\src\main\java\com\example\shiftmanager\model\Notification.java
+C:\Users\sakth\OneDrive\Desktop\projects\aglonive\task-1\src\main\java\com\example\shiftmanager\model\Role.java
+C:\Users\sakth\OneDrive\Desktop\projects\aglonive\task-1\src\main\java\com\example\shiftmanager\model\Shift.java
+C:\Users\sakth\OneDrive\Desktop\projects\aglonive\task-1\src\main\java\com\example\shiftmanager\model\ShiftStatus.java
+C:\Users\sakth\OneDrive\Desktop\projects\aglonive\task-1\src\main\java\com\example\shiftmanager\model\User.java
+C:\Users\sakth\OneDrive\Desktop\projects\aglonive\task-1\src\main\java\com\example\shiftmanager\repository\NotificationRepository.java
+C:\Users\sakth\OneDrive\Desktop\projects\aglonive\task-1\src\main\java\com\example\shiftmanager\repository\ShiftRepository.java
+C:\Users\sakth\OneDrive\Desktop\projects\aglonive\task-1\src\main\java\com\example\shiftmanager\repository\UserRepository.java
+C:\Users\sakth\OneDrive\Desktop\projects\aglonive\task-1\src\main\java\com\example\shiftmanager\service\CustomUserDetailsService.java
+C:\Users\sakth\OneDrive\Desktop\projects\aglonive\task-1\src\main\java\com\example\shiftmanager\service\NotificationService.java
+C:\Users\sakth\OneDrive\Desktop\projects\aglonive\task-1\src\main\java\com\example\shiftmanager\service\ShiftScheduler.java
+C:\Users\sakth\OneDrive\Desktop\projects\aglonive\task-1\src\main\java\com\example\shiftmanager\ShiftManagerApplication.java

@@ -1,0 +1,11 @@
+com\example\shiftmanager\repository\ShiftRepository.class
+com\example\shiftmanager\controller\AdminController.class
+com\example\shiftmanager\repository\UserRepository.class
+com\example\shiftmanager\controller\EmployeeController.class
+com\example\shiftmanager\ShiftManagerApplication.class
+com\example\shiftmanager\config\SecurityConfig.class
+com\example\shiftmanager\model\User.class
+com\example\shiftmanager\service\CustomUserDetailsService.class
+com\example\shiftmanager\controller\AuthController.class
+com\example\shiftmanager\model\Role.class
+com\example\shiftmanager\model\Shift.class

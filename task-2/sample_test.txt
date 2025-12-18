@@ -1,0 +1,6 @@
+This is a sample text file.
+It contains some words to test the File Size Calculator.
+The quick brown fox jumps over the lazy dog.
+Supercalifragilisticexpialidocious is a very long word.
+12345 67890
+End of file.

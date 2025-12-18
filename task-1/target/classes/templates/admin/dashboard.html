@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <nav class="glass-nav">
+        <a href="#" class="logo">Shift Manager <span class="badge badge-admin">ADMIN</span></a>
+        <div>
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-danger">Logout</button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="main-content animate-fade-in">
+        <div class="dashboard-grid">
+            <!-- Assignment Panel -->
+            <div class="glass-container">
+                <h2>Assign New Shift</h2>
+                <form th:action="@{/admin/assign-shift}" method="post">
+                    <div class="form-group">
+                        <label>Select Employee</label>
+                        <select name="userId" required>
+                            <option th:each="user : ${users}" th:if="${user.role.name() == 'EMPLOYEE'}"
+                                th:value="${user.id}" th:text="${user.username}">User</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Start Time</label>
+                        <input type="datetime-local" name="startTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>End Time</label>
+                        <input type="datetime-local" name="endTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" name="description" placeholder="e.g. Morning Shift" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%">Assign Shift</button>
+                </form>
+
+                <hr style="border: 0; border-top: 1px solid var(--glass-border); margin: 2rem 0;">
+
+                <h3>Notifications</h3>
+                <div style="max-height: 200px; overflow-y: auto;">
+                    <div th:each="notif : ${notifications}"
+                        style="padding: 0.5rem 0; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <span th:text="${notif.message}">Msg</span>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);"
+                            th:text="${#temporals.format(notif.timestamp, 'dd MMM HH:mm')}">Time</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List Panel -->
+            <div class="glass-container" style="grid-column: span 2;">
+                <h2>All Scheduled Shifts</h2>
+                <div style="overflow-x: auto;">
+                    <table class="table-glass">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Description</th>
+                                <th>Start</th>
+                                <th>End</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="shift : ${shifts}">
+                                <td th:text="${shift.user.username}">User</td>
+                                <td th:text="${shift.description}">Desc</td>
+                                <td th:text="${#temporals.format(shift.startTime, 'dd-MM HH:mm')}">Start</td>
+                                <td th:text="${#temporals.format(shift.endTime, 'dd-MM HH:mm')}">End</td>
+                                <td>
+                                    <span th:text="${shift.status}" class="badge"
+                                        th:style="${shift.status.name() == 'DELAYED' ? 'background: rgba(255, 75, 43, 0.4); color: #ff4b2b;' : ''}"
+                                        th:classappend="${shift.status.name() == 'COMPLETED' ? 'badge-emp' : (shift.status.name() == 'ONGOING' ? 'badge-admin' : '')}">Status</span>
+                                </td>
+                                <td>
+                                    <form th:action="@{/admin/delete-shift}" method="post"
+                                        onsubmit="return confirm('Delete this shift?');">
+                                        <input type="hidden" name="shiftId" th:value="${shift.id}">
+                                        <button type="submit"
+                                            style="background: none; border: none; color: var(--error-color); cursor: pointer; text-decoration: underline;">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(shifts)}">
+                                <td colspan="6" style="text-align: center; color: var(--text-muted);">No shifts assigned
+                                    yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

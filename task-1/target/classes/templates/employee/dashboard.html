@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Shifts</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <nav class="glass-nav">
+        <a href="#" class="logo">Shift Manager <span class="badge badge-emp">EMPLOYEE</span></a>
+        <div>
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-danger">Logout</button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="main-content animate-fade-in">
+        <h2 style="margin-bottom: 2rem;">My Upcoming Shifts</h2>
+
+        <!-- Notifications -->
+        <div class="glass-container" style="margin-bottom: 2rem;" th:if="${!#lists.isEmpty(notifications)}">
+            <h3>Notifications</h3>
+            <div th:each="notif : ${notifications}"
+                style="padding: 0.5rem 0; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                <span th:text="${notif.message}">Msg</span>
+                <span style="float: right; color: var(--text-muted); font-size: 0.8rem;"
+                    th:text="${#temporals.format(notif.timestamp, 'HH:mm')}">Time</span>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div th:each="shift : ${shifts}" class="shift-card">
+                <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div class="shift-time">
+                        <span th:text="${#temporals.format(shift.startTime, 'MMM dd, HH:mm')}"></span>
+                        <span> - </span>
+                        <span th:text="${#temporals.format(shift.endTime, 'HH:mm')}"></span>
+                    </div>
+                    <span th:text="${shift.status}" class="badge"
+                        th:classappend="${shift.status.name() == 'COMPLETED' ? 'badge-emp' : ''}"
+                        th:style="${shift.status.name() == 'DELAYED' ? 'background: rgba(255, 75, 43, 0.4); color: #ff4b2b;' : ''}">STATUS</span>
+                </div>
+
+                <div class="shift-user" style="color: white; margin-top: 0.5rem; font-size: 1.1rem;">
+                    <span th:text="${shift.description}">Shift Description</span>
+                </div>
+                <div style="margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+                    Duration: <span
+                        th:text="${T(java.time.Duration).between(shift.startTime, shift.endTime).toHours()}"></span>
+                    hours
+                </div>
+
+                <div style="margin-top: 1.5rem; display: flex; gap: 0.5rem;">
+                    <form th:if="${shift.status.name() == 'PENDING'}" th:action="@{/employee/update-status}"
+                        method="post" style="width: 100%;">
+                        <input type="hidden" name="shiftId" th:value="${shift.id}">
+                        <input type="hidden" name="status" value="STARTED">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.9rem;">Start
+                            Shift</button>
+                    </form>
+
+                    <form th:if="${shift.status.name() == 'STARTED'}" th:action="@{/employee/update-status}"
+                        method="post" style="width: 100%;">
+                        <input type="hidden" name="shiftId" th:value="${shift.id}">
+                        <input type="hidden" name="status" value="ONGOING">
+                        <button type="submit" class="btn btn-primary"
+                            style="width: 100%; font-size: 0.9rem; background: var(--secondary-color);">Mark
+                            Ongoing</button>
+                    </form>
+
+                    <!-- Allow completing if Ongoing OR Delayed -->
+                    <form
+                        th:if="${shift.status.name() == 'ONGOING' || shift.status.name() == 'STARTED' || shift.status.name() == 'DELAYED'}"
+                        th:action="@{/employee/update-status}" method="post" style="width: 100%;">
+                        <input type="hidden" name="shiftId" th:value="${shift.id}">
+                        <input type="hidden" name="status" value="COMPLETED">
+                        <button type="submit" class="btn btn-success"
+                            style="width: 100%; font-size: 0.9rem; background: var(--success-color);">Complete</button>
+                    </form>
+
+                    <div th:if="${shift.status.name() == 'COMPLETED'}"
+                        style="width: 100%; text-align: center; color: var(--success-color); font-weight: 600;">
+                        Wait for Admin Review
+                    </div>
+                </div>
+            </div>
+
+            <div th:if="${#lists.isEmpty(shifts)}" class="glass-container"
+                style="grid-column: 1 / -1; text-align: center;">
+                <p style="color: var(--text-muted);">You have no assigned shifts at the moment.</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

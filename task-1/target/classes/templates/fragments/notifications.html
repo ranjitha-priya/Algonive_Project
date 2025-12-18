@@ -1,0 +1,13 @@
+<!-- Notification Fragment -->
+<div class="glass-container" style="margin-top: 2rem; margin-bottom: 2rem;">
+    <h3>Notifications</h3>
+    <div th:if="${#lists.isEmpty(notifications)}" style="color: var(--text-muted);">
+        No new notifications.
+    </div>
+    <div th:each="notif : ${notifications}"
+        style="padding: 0.8rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between;">
+        <span th:text="${notif.message}">Message</span>
+        <span th:text="${#temporals.format(notif.timestamp, 'HH:mm')}"
+            style="font-size: 0.8rem; color: var(--text-muted);">Time</span>
+    </div>
+</div>

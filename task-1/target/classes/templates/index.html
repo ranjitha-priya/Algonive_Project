@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Shift Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="glass-container auth-box animate-fade-in">
+            <h1 style="text-align: center; margin-bottom: 2rem;">
+                <span class="logo">Shift Manager</span>
+            </h1>
+            
+            <form th:action="@{/login}" method="post">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" required placeholder="Enter your username">
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required placeholder="Enter your password">
+                </div>
+
+                <div th:if="${param.error}" style="text-align: center; margin-bottom: 1rem;">
+                    <span style="color: var(--error-color);">Invalid credentials</span>
+                </div>
+
+                <div th:if="${param.success}" style="text-align: center; margin-bottom: 1rem;">
+                    <span style="color: var(--success-color);">Registration successful! Please login.</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 1.5rem; color: var(--text-muted);">
+                Don't have an account? <a th:href="@{/register}">Register here</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
